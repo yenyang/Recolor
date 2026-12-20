@@ -417,7 +417,7 @@ namespace Recolor.Systems.SelectedInfoPanel
                 for (int i = 0; i < length; i++)
                 {
                     if (!EntityManager.TryGetBuffer(subMeshBuffer[i].m_SubMesh, isReadOnly: false, out DynamicBuffer<ColorVariation> colorVariationBuffer) ||
-                         colorVariationBuffer.Length < m_CurrentAssetSeasonIdentifier.m_Index ||
+                         colorVariationBuffer.Length <= m_CurrentAssetSeasonIdentifier.m_Index ||
                         !m_SubMeshIndexes.Contains(i))
                     {
                         continue;
