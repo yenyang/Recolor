@@ -48,7 +48,7 @@ namespace Recolor.Systems.SelectedInfoPanel
                 return;
             }
 
-            if (!EntityManager.TryGetBuffer(subMeshBuffer[m_SubMeshData.Value.SubMeshIndex].m_SubMesh, isReadOnly: true, out DynamicBuffer<ColorVariation> colorVariationBuffer) || colorVariationBuffer.Length < m_CurrentAssetSeasonIdentifier.m_Index)
+            if (!EntityManager.TryGetBuffer(subMeshBuffer[m_SubMeshData.Value.SubMeshIndex].m_SubMesh, isReadOnly: true, out DynamicBuffer<ColorVariation> colorVariationBuffer) || colorVariationBuffer.Length <= m_CurrentAssetSeasonIdentifier.m_Index)
             {
                 return;
             }
@@ -82,7 +82,7 @@ namespace Recolor.Systems.SelectedInfoPanel
             }
 
             if (!EntityManager.TryGetBuffer(subMeshBuffer[m_SubMeshData.Value.SubMeshIndex].m_SubMesh, isReadOnly: true, out DynamicBuffer<ColorVariation> colorVariationBuffer) ||
-                colorVariationBuffer.Length < m_CurrentAssetSeasonIdentifier.m_Index)
+                colorVariationBuffer.Length <= m_CurrentAssetSeasonIdentifier.m_Index)
             {
                 return;
             }
@@ -113,7 +113,7 @@ namespace Recolor.Systems.SelectedInfoPanel
                 return;
             }
 
-            if (!EntityManager.TryGetBuffer(subMeshBuffer[m_SubMeshData.Value.SubMeshIndex].m_SubMesh, isReadOnly: true, out DynamicBuffer<ColorVariation> colorVariationBuffer) || colorVariationBuffer.Length < m_CurrentAssetSeasonIdentifier.m_Index)
+            if (!EntityManager.TryGetBuffer(subMeshBuffer[m_SubMeshData.Value.SubMeshIndex].m_SubMesh, isReadOnly: true, out DynamicBuffer<ColorVariation> colorVariationBuffer) || colorVariationBuffer.Length <= m_CurrentAssetSeasonIdentifier.m_Index)
             {
                 return;
             }
@@ -125,7 +125,7 @@ namespace Recolor.Systems.SelectedInfoPanel
             }
             else
             {
-                for (int i = 0; i < 4; i++)
+                for (int i = 0; i < Math.Min(4, subMeshBuffer.Length); i++)
                 {
                     if (!m_PrefabSystem.TryGetPrefab(subMeshBuffer[i].m_SubMesh, out PrefabBase prefabBase))
                     {
@@ -214,7 +214,7 @@ namespace Recolor.Systems.SelectedInfoPanel
             }
             else
             {
-                for (int i = 0; i < 4; i++)
+                for (int i = 0; i < Math.Min(4, subMeshBuffer.Length); i++)
                 {
                     if (!m_PrefabSystem.TryGetPrefab(subMeshBuffer[i].m_SubMesh, out PrefabBase prefabBase))
                     {
@@ -480,7 +480,7 @@ namespace Recolor.Systems.SelectedInfoPanel
             }
 
             if (!EntityManager.TryGetBuffer(subMeshBuffer[m_SubMeshData.Value.SubMeshIndex].m_SubMesh, isReadOnly: true, out DynamicBuffer<ColorVariation> colorVariationBuffer) ||
-                 colorVariationBuffer.Length < m_CurrentAssetSeasonIdentifier.m_Index)
+                 colorVariationBuffer.Length <= m_CurrentAssetSeasonIdentifier.m_Index)
             {
                 return;
             }
