@@ -458,6 +458,9 @@ namespace Recolor.Systems.SelectedInfoPanel
                     {
                         newBuffer.Add(new ServiceVehicleColor(meshColor.m_ColorSet, meshColor.m_ColorSet));
                     }
+
+                    // Adding a buffer moves the owner to another chunk, so the previous handle is no longer valid.
+                    ownedVehicleBuffer = EntityManager.GetBuffer<OwnedVehicle>(owner.m_Owner, isReadOnly: true);
                 }
 
                 if (!EntityManager.TryGetBuffer(owner.m_Owner, isReadOnly: false, out DynamicBuffer<ServiceVehicleColor> serviceVehicleColorBuffer))
@@ -505,6 +508,9 @@ namespace Recolor.Systems.SelectedInfoPanel
                     {
                         newBuffer.Add(new RouteVehicleColor(meshColor.m_ColorSet, meshColor.m_ColorSet));
                     }
+
+                    // Adding a buffer moves the route to another chunk, so the previous handle is no longer valid.
+                    routeVehicleBuffer = EntityManager.GetBuffer<Game.Routes.RouteVehicle>(currentRoute.m_Route, isReadOnly: true);
                 }
 
                 if (!EntityManager.TryGetBuffer(currentRoute.m_Route, isReadOnly: false, out DynamicBuffer<RouteVehicleColor> routeVehicleColorBuffer))
@@ -576,6 +582,9 @@ namespace Recolor.Systems.SelectedInfoPanel
                 if (!EntityManager.HasBuffer<Game.Rendering.CustomMeshColor>(entity))
                 {
                     customMeshColors = EntityManager.AddBuffer<Game.Rendering.CustomMeshColor>(entity);
+
+                    // Adding a buffer moves the entity to another chunk, so the previous handle is no longer valid.
+                    meshColorBuffer = EntityManager.GetBuffer<MeshColor>(entity, isReadOnly: true);
                 }
 
                 for (int i = 0; i < m_SubMeshData.Value.SubMeshLength; i++)
@@ -593,6 +602,7 @@ namespace Recolor.Systems.SelectedInfoPanel
                 if (!EntityManager.HasBuffer<MeshColorRecord>(entity))
                 {
                     DynamicBuffer<MeshColorRecord> meshColorRecordBuffer = EntityManager.AddBuffer<MeshColorRecord>(entity);
+                    meshColorBuffer = EntityManager.GetBuffer<MeshColor>(entity, isReadOnly: true);
                     for (int i = 0; i < m_SubMeshData.Value.SubMeshLength; i++)
                     {
                         if (meshColorBuffer.Length > i)

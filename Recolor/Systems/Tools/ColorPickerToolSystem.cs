@@ -205,6 +205,9 @@ namespace Recolor.Systems.Tools
                     if (!EntityManager.HasBuffer<Game.Rendering.CustomMeshColor>(entity))
                     {
                         customMeshColors = EntityManager.AddBuffer<Game.Rendering.CustomMeshColor>(entity);
+
+                        // Adding a buffer moves the entity to another chunk, so the previous handle is no longer valid.
+                        meshColorBuffer = EntityManager.GetBuffer<MeshColor>(entity, isReadOnly: true);
                     }
 
                     for (int i = 0; i < submeshes.Length; i++)
