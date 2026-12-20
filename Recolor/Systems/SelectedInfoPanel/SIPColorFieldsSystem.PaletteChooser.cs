@@ -329,14 +329,16 @@ namespace Recolor.Systems.SelectedInfoPanel
                 EntityManager.RemoveComponent<AssignedPalette>(instanceEntity);
                 ResetColor(channel);
             }
-
-            for (int i = 0; i < paletteAssignments.Length; i++)
+            else
             {
-                if (paletteAssignments[i].m_Channel == channel)
+                for (int i = 0; i < paletteAssignments.Length; i++)
                 {
-                    paletteAssignments.RemoveAt(i);
-                    ResetColor(channel);
-                    break;
+                    if (paletteAssignments[i].m_Channel == channel)
+                    {
+                        paletteAssignments.RemoveAt(i);
+                        ResetColor(channel);
+                        break;
+                    }
                 }
             }
 

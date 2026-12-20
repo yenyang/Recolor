@@ -67,6 +67,9 @@ namespace Recolor.Systems.Tools
                     if (!EntityManager.HasBuffer<Game.Rendering.CustomMeshColor>(entity))
                     {
                         customMeshColors = EntityManager.AddBuffer<Game.Rendering.CustomMeshColor>(entity);
+
+                        // Adding a buffer moves the entity to another chunk, so the previous handle is no longer valid.
+                        meshColorBuffer = EntityManager.GetBuffer<MeshColor>(entity, isReadOnly: true);
                     }
 
                     customMeshColors.Clear();
@@ -79,6 +82,7 @@ namespace Recolor.Systems.Tools
                     if (!EntityManager.HasBuffer<MeshColorRecord>(entity))
                     {
                         DynamicBuffer<MeshColorRecord> meshColorRecordBuffer = EntityManager.AddBuffer<MeshColorRecord>(entity);
+                        meshColorBuffer = EntityManager.GetBuffer<MeshColor>(entity, isReadOnly: true);
                         foreach (MeshColor meshColor in meshColorBuffer)
                         {
                             meshColorRecordBuffer.Add(new MeshColorRecord(meshColor));

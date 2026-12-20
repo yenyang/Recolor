@@ -252,7 +252,6 @@ namespace Recolor.Systems.ColorVariations
 
                         if (!m_SelectedInfoPanelColorFieldsSystem.TryGetVanillaColorSet(assetSeasonIdentifier, out currentColorVariation.m_ColorSet))
                         {
-                            EntityManager.AddComponent<Deleted>(entity);
                             continue;
                         }
 
