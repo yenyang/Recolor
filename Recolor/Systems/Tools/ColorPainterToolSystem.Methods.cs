@@ -199,7 +199,7 @@ namespace Recolor.Systems.Tools
         /// <param name="assetSeasonIdentifier">Asset Season identifier.</param>
         private void ChangeColorVariation(RecolorSet recolorSet, ref EntityCommandBuffer buffer, Entity entity, AssetSeasonIdentifier assetSeasonIdentifier)
         {
-            if (!EntityManager.IsComponentEnabled<Game.Rendering.CustomMeshColor>(entity) ||
+            if (!EntityManager.HasBuffer<Game.Rendering.CustomMeshColor>(entity) || !EntityManager.IsComponentEnabled<Game.Rendering.CustomMeshColor>(entity) ||
                 (EntityManager.TryGetBuffer(entity, isReadOnly: true, out DynamicBuffer<Game.Rendering.CustomMeshColor> customMeshColors) &&
                  customMeshColors.Length == 0))
             {
