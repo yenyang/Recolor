@@ -378,7 +378,7 @@ namespace Recolor.Systems.Tools
                             m_GenericTooltipSystem.RemoveTooltip("SingleInstancePlantWarning");
                         }
 
-                        if (EntityManager.IsComponentEnabled<Game.Rendering.CustomMeshColor>(m_RaycastEntity) && !m_SelectedInfoPanelColorFieldsSystem.SingleInstance)
+                        if (EntityManager.HasBuffer<Game.Rendering.CustomMeshColor>(m_RaycastEntity) && EntityManager.IsComponentEnabled<Game.Rendering.CustomMeshColor>(m_RaycastEntity) && !m_SelectedInfoPanelColorFieldsSystem.SingleInstance)
                         {
                             m_GenericTooltipSystem.RegisterTooltip("HasCustomMeshColorWarning", Game.UI.Tooltip.TooltipColor.Warning, LocaleEN.MouseTooltipKey("HasCustomMeshColorWarning"), "Cannot change color variation on this because it has custom instance colors.");
                         }
